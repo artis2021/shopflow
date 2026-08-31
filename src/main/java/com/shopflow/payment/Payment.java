@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 /**
  * A payment against an order. Money is stored as integer cents.
@@ -52,7 +53,10 @@ public class Payment {
         this.idempotencyKey = idempotencyKey;
         this.amountCents = amountCents;
         this.status = status;
-        this.createdAt = Instant.now();
+        // Truncate to microseconds so the in-memory value matches what Postgres
+        // stores and reads back; otherwise a re-read row compares unequal to this
+        // one on the sub-microsecond nanos that the database drops.
+        this.createdAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
     }
 
     /** Reverses a recorded payment as part of a saga compensation. */
