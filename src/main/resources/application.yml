@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: shopflow
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/shopflow}
+    username: ${SPRING_DATASOURCE_USERNAME:shopflow}
+    password: ${SPRING_DATASOURCE_PASSWORD:shopflow}
+
+  jpa:
+    hibernate:
+      # Flyway owns the schema; Hibernate must never alter it.
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+shopflow:
+  outbox:
+    poll-interval-ms: 1000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    tags:
+      application: shopflow
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

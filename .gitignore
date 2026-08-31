@@ -1,0 +1,19 @@
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Maven wrapper (not committed here; use system Maven)
+!.mvn/wrapper/maven-wrapper.jar
